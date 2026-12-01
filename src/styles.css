@@ -88,7 +88,9 @@
   --ring: oklch(0.74 0.14 195);
   --slate-deep: oklch(0.21 0.02 240);
   --slate-mid: oklch(0.28 0.02 240);
-  --gradient-hero: radial-gradient(ellipse at top right, oklch(0.74 0.14 195 / 0.28), transparent 60%), linear-gradient(180deg, oklch(0.18 0.02 240), oklch(0.14 0.02 240));
+  --gradient-hero:
+    radial-gradient(ellipse at top right, oklch(0.74 0.14 195 / 0.28), transparent 60%),
+    linear-gradient(180deg, oklch(0.18 0.02 240), oklch(0.14 0.02 240));
   --gradient-teal: linear-gradient(135deg, oklch(0.78 0.14 195), oklch(0.68 0.15 200));
   --shadow-glow: 0 20px 60px -20px oklch(0.74 0.14 195 / 0.5);
   --shadow-card: 0 10px 30px -12px oklch(0.2 0.02 240 / 0.15);
@@ -301,6 +303,30 @@
   box-shadow: 0 18px 40px -18px oklch(0.74 0.14 195 / 0.55);
 }
 
+.lift-card-featured {
+  box-shadow: var(--shadow-glow);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.lift-card-featured:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -18px oklch(0.74 0.14 195 / 0.55);
+}
+
+@media (min-width: 1024px) {
+  .lift-card-featured {
+    transform: translateY(-12px);
+  }
+
+  .lift-card-featured:hover {
+    transform: translateY(-18px);
+  }
+}
+
 .rank-live {
   animation: rank-pulse 3.4s ease-in-out infinite;
 }
@@ -365,7 +391,9 @@
     opacity: 0.35;
   }
 
-  .lift-card:hover {
+  .lift-card:hover,
+  .lift-card-featured,
+  .lift-card-featured:hover {
     transform: none;
   }
 
