@@ -1,4 +1,4 @@
-export const planIds = ["starter", "pro", "elite"] as const;
+export const planIds = ["business", "pro", "elite"] as const;
 
 export type PlanId = (typeof planIds)[number];
 
@@ -15,15 +15,16 @@ export type Plan = {
 
 export const plans: Plan[] = [
   {
-    id: "starter",
-    name: "Ninja Starter",
-    shortName: "Starter",
+    id: "business",
+    name: "Ninja Business",
+    shortName: "Business",
     price: "$497/month",
     tagline: "Answer every call and win every lead.",
     cta: "Get Started",
     features: [
       "One inbox for every call, text, and email, shared by your whole team",
       "A 24/7 AI phone agent that flags emergency calls and summarizes every call",
+      "Calls ring up to 5 phones at the same time",
       "A phone app with instant lead alerts",
       "Appointment notifications and automatic lead follow-up",
       "Built-in pricing and quotes for your trade",
@@ -37,7 +38,7 @@ export const plans: Plan[] = [
     name: "Ninja Pro",
     shortName: "Pro",
     price: "$697/month",
-    tagline: "Everything in Starter, plus a brand that keeps growing.",
+    tagline: "Everything in Business, plus a brand that keeps growing.",
     cta: "Get Started",
     popular: true,
     features: [
@@ -63,7 +64,7 @@ export const plans: Plan[] = [
 ];
 
 const planRank: Record<PlanId, number> = {
-  starter: 0,
+  business: 0,
   pro: 1,
   elite: 2,
 };

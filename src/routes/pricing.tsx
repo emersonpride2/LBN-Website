@@ -17,19 +17,19 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Ninja Starter, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
+          "Ninja Business, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
       },
       { property: "og:title", content: "Pricing - Local Biz Ninja" },
       {
         property: "og:description",
         content:
-          "Ninja Starter, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
+          "Ninja Business, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
       },
       { name: "twitter:title", content: "Pricing - Local Biz Ninja" },
       {
         name: "twitter:description",
         content:
-          "Ninja Starter, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
+          "Ninja Business, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
       },
     ],
   }),
@@ -134,7 +134,7 @@ function PricingPage() {
           <Reveal className="max-w-2xl mb-10">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Compare plans</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Pro includes everything in Starter. Elite includes everything in Pro.
+              Pro includes everything in Business. Elite includes everything in Pro.
             </p>
           </Reveal>
 
@@ -142,7 +142,7 @@ function PricingPage() {
             <div className="hidden md:block overflow-hidden rounded-2xl border border-border bg-card">
               <table className="w-full border-collapse text-sm">
                 <caption className="sr-only">
-                  Feature comparison for Ninja Starter, Ninja Pro, and Ninja Elite
+                  Feature comparison for Ninja Business, Ninja Pro, and Ninja Elite
                 </caption>
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
