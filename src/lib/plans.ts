@@ -72,7 +72,7 @@ export const plans: Plan[] = [
 
 /** Elite add-ons, billed monthly with the plan. */
 export const eliteAddOns = [
-  { name: "Extra ZIP code", detail: "Past your first 12", price: "$100", unit: "/month each" },
+  { name: "Extra ZIP code", detail: "Past your first 12", price: "$65", unit: "/month each" },
   { name: "Extra knocker", detail: "Past your first 5", price: "$50", unit: "/month each" },
 ];
 
