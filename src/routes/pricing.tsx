@@ -56,9 +56,9 @@ const faqs = [
       "No. Your leads, contacts, and customers are private to you. The shared neighborhood map only shows that a home was recently knocked or mailed, never who did it.",
   },
   {
-    question: "What counts toward my 10 ZIP codes?",
+    question: "What counts toward my 12 ZIP codes?",
     answer:
-      "The ZIP codes you serve. Elite includes 10. You can add more any time for $100 a month each, and you see your new monthly total before you save.",
+      "The ZIP codes you serve. Elite includes 12. You can add more any time for $65 a month each, and you see your new monthly total before you save. Your ZIPs are not exclusive. They tell storm tracking where to auto-assign your knockers. Your team can still knock any house, anywhere.",
   },
   {
     question: "Is there a contract?",
@@ -154,7 +154,7 @@ function PricingPage() {
           <Reveal className="max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Grow Elite your way</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Elite includes 10 ZIP codes and 5 knockers. Need more? Add them any time, billed monthly with your plan.
+              Elite includes 12 ZIP codes and 5 knockers. Need more? Add them any time, billed monthly with your plan.
             </p>
           </Reveal>
           <Reveal delay={80}>

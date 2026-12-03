@@ -59,20 +59,20 @@ export const plans: Plan[] = [
     price: "$997/month",
     tagline: "Everything in Pro, plus Door Ninja and live storm tracking.",
     cta: "Book a Walkthrough",
-    included: ["10 service ZIP codes included", "5 knockers included"],
+    included: ["12 service ZIP codes included", "5 knockers included"],
     features: [
       "The Door Ninja knocking app",
       "Live storm tracking: when a storm hits your ZIP codes, your knockers are auto-assigned",
       "Smart areas ranked by storm history, roof age, and recent contact",
       "A shared neighborhood map of homes already knocked or mailed, with no company names",
-      "10 ZIP codes and 5 knockers included",
+      "12 ZIP codes and 5 knockers included",
     ],
   },
 ];
 
 /** Elite add-ons, billed monthly with the plan. */
 export const eliteAddOns = [
-  { name: "Extra ZIP code", detail: "Past your first 10", price: "$100", unit: "/month each" },
+  { name: "Extra ZIP code", detail: "Past your first 12", price: "$65", unit: "/month each" },
   { name: "Extra knocker", detail: "Past your first 5", price: "$50", unit: "/month each" },
 ];
 
