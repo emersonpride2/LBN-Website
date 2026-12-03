@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { comparisonFeatures, planIncludes, plans, type PlanId } from "@/lib/plans";
+import { comparisonFeatures, eliteAddOns, planIncludes, plans, stormSteps, type PlanId } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/pricing")({
@@ -17,19 +17,19 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Ninja Starter, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
+          "Ninja Business, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
       },
       { property: "og:title", content: "Pricing - Local Biz Ninja" },
       {
         property: "og:description",
         content:
-          "Ninja Starter, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
+          "Ninja Business, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
       },
       { name: "twitter:title", content: "Pricing - Local Biz Ninja" },
       {
         name: "twitter:description",
         content:
-          "Ninja Starter, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
+          "Ninja Business, Ninja Pro, and Ninja Elite. One app that answers your calls, follows up with every lead, and gets you more 5-star reviews.",
       },
     ],
   }),
@@ -49,6 +49,16 @@ const faqs = [
     answer:
       "Every plan includes a monthly amount of AI minutes and texts, and extra usage is billed at a low rate.",
     placeholder: includedUsagePlaceholder,
+  },
+  {
+    question: "Can another company see my leads or my homes?",
+    answer:
+      "No. Your leads, contacts, and customers are private to you. The shared neighborhood map only shows that a home was recently knocked or mailed, never who did it.",
+  },
+  {
+    question: "What counts toward my 10 ZIP codes?",
+    answer:
+      "The ZIP codes you serve. Elite includes 10. You can add more any time for $100 a month each, and you see your new monthly total before you save.",
   },
   {
     question: "Is there a contract?",
@@ -112,6 +122,16 @@ function PricingPage() {
                   <span className="text-base font-medium text-muted-foreground">/month</span>
                 </p>
                 <p className="mt-3 text-muted-foreground">{plan.tagline}</p>
+                {plan.included && (
+                  <div className="mt-5 grid gap-1 rounded-xl bg-primary/10 px-4 py-3 text-sm font-semibold">
+                    {plan.included.map((line) => (
+                      <span key={line} className="flex gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                        {line}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <ul className="mt-6 space-y-3">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-3 text-sm leading-relaxed">
@@ -131,10 +151,69 @@ function PricingPage() {
 
       <section className="bg-muted/40">
         <div className="max-w-7xl mx-auto px-6 py-20">
+          <Reveal className="max-w-2xl">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Grow Elite your way</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Elite includes 10 ZIP codes and 5 knockers. Need more? Add them any time, billed monthly with your plan.
+            </p>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              {eliteAddOns.map((a) => (
+                <div
+                  key={a.name}
+                  className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6"
+                >
+                  <div>
+                    <div className="text-lg font-semibold">{a.name}</div>
+                    <div className="text-muted-foreground">{a.detail}</div>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-3xl font-bold tracking-tight">{a.price}</span>
+                    <span className="text-muted-foreground">{a.unit}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section>
+        <div className="max-w-7xl mx-auto px-6 py-20">
+          <Reveal className="max-w-3xl">
+            <div className="text-sm font-semibold uppercase tracking-wider text-primary">Ninja Elite</div>
+            <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">Live storm auto-assign</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Other companies may serve the same ZIP codes. Door Ninja splits each storm into blocks of streets, so your
+              reps are not walking the same doors as someone else.
+            </p>
+          </Reveal>
+          <Reveal delay={80}>
+            <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {stormSteps.map((step, i) => (
+                <li key={step.title} className="rounded-2xl border border-border bg-card p-6">
+                  <span
+                    className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-slate-deep"
+                    style={{ background: "var(--gradient-teal)" }}
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="font-semibold">{step.title}</div>
+                  <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-muted/40">
+        <div className="max-w-7xl mx-auto px-6 py-20">
           <Reveal className="max-w-2xl mb-10">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Compare plans</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Pro includes everything in Starter. Elite includes everything in Pro.
+              Pro includes everything in Business. Elite includes everything in Pro.
             </p>
           </Reveal>
 
@@ -142,7 +221,7 @@ function PricingPage() {
             <div className="hidden md:block overflow-hidden rounded-2xl border border-border bg-card">
               <table className="w-full border-collapse text-sm">
                 <caption className="sr-only">
-                  Feature comparison for Ninja Starter, Ninja Pro, and Ninja Elite
+                  Feature comparison for Ninja Business, Ninja Pro, and Ninja Elite
                 </caption>
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
@@ -277,10 +356,10 @@ function PricingPage() {
             style={{ background: "var(--gradient-hero)" }}
           >
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight max-w-2xl mx-auto">
-              Territories are limited. Check if yours is still open.
+              See Local Biz Ninja working for your business.
             </h2>
             <PlanLink plan="elite" className="mt-8 px-8">
-              Check Availability
+              Book a Walkthrough
             </PlanLink>
           </div>
         </Reveal>
