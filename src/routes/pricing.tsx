@@ -58,7 +58,7 @@ const faqs = [
   {
     question: "What counts toward my 12 ZIP codes?",
     answer:
-      "The ZIP codes you serve. Elite includes 12. You can add more any time for $50 a month each, and you see your new monthly total before you save. Your ZIPs are not exclusive. They tell storm tracking where to auto-assign your knockers. Your team can still knock any house, anywhere.",
+      "The ZIP codes you serve. Elite includes 12. You can add more any time for $30 a month each, and you see your new monthly total before you save. Each added ZIP stays on your plan for at least 3 months. Your ZIPs are not exclusive. They tell storm tracking where to auto-assign your knockers. Your team can still knock any house, anywhere.",
   },
   {
     question: "Is there a contract?",
